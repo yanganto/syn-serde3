@@ -194,14 +194,23 @@ mod convert {
                     colon_token: false,
                     ty: None,
                 },
-                ReceiverKind::Typed(_, ty) => Self {
-                    attrs: node.attrs.map_into(),
-                    reference: false,
-                    lifetime: None,
-                    mutability: false,
-                    colon_token: true,
-                    ty: Some(ty.map_into()),
-                },
+                ReceiverKind::Typed(_, ty) => {
+                    let mutability = match &**ty {
+                        syn::Type::Ptr(ptr) => {
+                            matches!(ptr.mutability, syn::PointerMutability::Mut(..))
+                        }
+                        syn::Type::Reference(reference) => reference.mutability.is_some(),
+                        _ => false,
+                    };
+                    Self {
+                        attrs: node.attrs.map_into(),
+                        reference: false,
+                        lifetime: None,
+                        mutability,
+                        colon_token: true,
+                        ty: Some(ty.map_into()),
+                    }
+                }
                 _ => unreachable!(),
             }
         }
