@@ -197,6 +197,7 @@ fn format_ty(ty: &Type) -> Option<TokenStream> {
         | Type::Punctuated(Punctuated { element: t, .. })
         | Type::Option(t) => match &**t {
             Type::Token(_) | Type::Group(_) => Some(quote!(bool)),
+            Type::Syn(t) if EMPTY_STRUCTS.contains(&&**t) => None,
             Type::Tuple(t) => {
                 let container = format_ident!("{}", outer_ty(ty));
                 let tys: Vec<_> = t.iter().filter_map(format_ty).collect();

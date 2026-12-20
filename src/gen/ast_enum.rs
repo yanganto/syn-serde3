@@ -74,6 +74,14 @@ pub enum BinOp {
     #[serde(rename = ">>=")]
     ShrAssign,
 }
+/// An adapter for [`enum@syn::CapturedParam`].
+#[derive(Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+#[non_exhaustive]
+pub enum CapturedParam {
+    Lifetime(Lifetime),
+    Ident(Ident),
+}
 /// An adapter for [`enum@syn::Expr`].
 #[derive(Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -206,6 +214,7 @@ pub enum Item {
 pub enum Lit {
     Str(LitStr),
     ByteStr(LitByteStr),
+    CStr(LitCStr),
     Byte(LitByte),
     Char(LitChar),
     Int(LitInt),
@@ -244,6 +253,7 @@ pub enum Meta {
 #[non_exhaustive]
 pub enum Pat {
     Const(ExprConst),
+    Guard(PatGuard),
     Ident(PatIdent),
     Lit(ExprLit),
     Macro(ExprMacro),
@@ -344,6 +354,7 @@ pub enum Type {
 pub enum TypeParamBound {
     Trait(TraitBound),
     Lifetime(Lifetime),
+    PreciseCapture(PreciseCapture),
     Verbatim(TokenStream),
 }
 /// An adapter for [`enum@syn::UnOp`].

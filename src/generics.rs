@@ -2,10 +2,10 @@
 
 use super::*;
 pub use crate::{
-    ast_enum::{GenericParam, TypeParamBound, WherePredicate},
+    ast_enum::{CapturedParam, GenericParam, TypeParamBound, WherePredicate},
     ast_struct::{
-        BoundLifetimes, ConstParam, LifetimeParam, PredicateLifetime, TraitBound, TypeParam,
-        WhereClause,
+        BoundLifetimes, ConstParam, LifetimeParam, PreciseCapture, PredicateLifetime, TraitBound,
+        TypeParam, WhereClause,
     },
 };
 

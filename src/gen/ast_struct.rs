@@ -856,6 +856,14 @@ pub struct ParenthesizedGenericArguments {
     #[serde(default)]
     pub(crate) output: ReturnType,
 }
+/// An adapter for [`struct@syn::PatGuard`].
+#[derive(Serialize, Deserialize)]
+pub struct PatGuard {
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(crate) attrs: Vec<Attribute>,
+    pub(crate) pat: Box<Pat>,
+    pub(crate) guard: Box<Expr>,
+}
 /// An adapter for [`struct@syn::PatIdent`].
 #[derive(Serialize, Deserialize)]
 pub struct PatIdent {
@@ -957,6 +965,12 @@ pub struct PathSegment {
     pub(crate) ident: Ident,
     #[serde(default, skip_serializing_if = "PathArguments::is_none")]
     pub(crate) arguments: PathArguments,
+}
+/// An adapter for [`struct@syn::PreciseCapture`].
+#[derive(Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct PreciseCapture {
+    pub(crate) params: Punctuated<CapturedParam>,
 }
 /// An adapter for [`struct@syn::PredicateLifetime`].
 #[derive(Serialize, Deserialize)]

@@ -57,6 +57,7 @@ ast_struct! {
     pub struct TraitItemFn {
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         pub(crate) attrs: Vec<Attribute>,
+        pub(crate) modifiers: FnModifiers,
         #[serde(flatten)]
         pub(crate) sig: Signature,
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -169,6 +170,7 @@ mod convert {
 
             Self {
                 attrs: other.attrs.map_into(),
+                modifiers: other.modifiers.ref_into(),
                 sig: other.sig.ref_into(),
                 default: other.default.map_into(),
             }
@@ -178,7 +180,7 @@ mod convert {
         fn from(other: &TraitItemFn) -> Self {
             Self {
                 attrs: other.attrs.map_into(),
-                modifiers: default(),
+                modifiers: other.modifiers.ref_into(),
                 sig: other.sig.ref_into(),
                 default: other.default.map_into(),
                 semi_token: default_or_none(other.default.is_none()),
