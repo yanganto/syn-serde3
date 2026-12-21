@@ -24,6 +24,8 @@ pub(crate) const IGNORED_TYPES: &[&str] = &[
     "ItemImpl",
     "ItemStruct",
     "Receiver",
+    // folded into the hand-written `Receiver` adapter (item.rs)
+    "ReceiverKind",
     "ReturnType",
     "TraitItemFn",
 ];
@@ -32,6 +34,7 @@ pub(crate) const EMPTY_STRUCTS: &[&str] = &[
     "BlockModifiers",
     "ClosureModifiers",
     "FieldModifiers",
+    "Frontmatter",
     "LocalModifiers",
     "TraitBoundModifiers",
     "TypeInfer",

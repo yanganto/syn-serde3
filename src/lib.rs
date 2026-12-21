@@ -186,8 +186,9 @@ pub use self::file::File;
 mod generics;
 #[doc(hidden)]
 pub use self::generics::{
-    BoundLifetimes, ConstParam, GenericParam, Generics, LifetimeParam, PredicateLifetime,
-    PredicateType, TraitBound, TypeParam, TypeParamBound, WhereClause, WherePredicate,
+    BoundLifetimes, CapturedParam, ConstParam, GenericParam, Generics, LifetimeParam,
+    PreciseCapture, PredicateLifetime, PredicateType, TraitBound, TypeParam, TypeParamBound,
+    WhereClause, WherePredicate,
 };
 
 mod item;
@@ -210,7 +211,9 @@ pub use self::lifetime::Lifetime;
 
 mod lit;
 #[doc(hidden)]
-pub use self::lit::{Lit, LitBool, LitByte, LitByteStr, LitChar, LitFloat, LitInt, LitStr};
+pub use self::lit::{
+    Lit, LitBool, LitByte, LitByteStr, LitCStr, LitChar, LitFloat, LitInt, LitStr,
+};
 
 mod mac {
     pub use crate::{ast_enum::MacroDelimiter, ast_struct::Macro};
@@ -232,8 +235,8 @@ pub use self::expr::{
 };
 #[doc(hidden)]
 pub use self::pat::{
-    FieldPat, Pat, PatIdent, PatOr, PatParen, PatReference, PatRest, PatSlice, PatStruct, PatTuple,
-    PatTupleStruct, PatType, PatWild,
+    FieldPat, Pat, PatGuard, PatIdent, PatOr, PatParen, PatReference, PatRest, PatSlice, PatStruct,
+    PatTuple, PatTupleStruct, PatType, PatWild,
 };
 
 mod path;

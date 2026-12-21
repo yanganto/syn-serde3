@@ -224,6 +224,24 @@ impl From<&BoundLifetimes> for syn::BoundLifetimes {
         }
     }
 }
+syn_trait_impl!(syn::CapturedParam);
+impl From<&syn::CapturedParam> for CapturedParam {
+    fn from(node: &syn::CapturedParam) -> Self {
+        match node {
+            syn::CapturedParam::Lifetime(_0) => CapturedParam::Lifetime((*_0).ref_into()),
+            syn::CapturedParam::Ident(_0) => CapturedParam::Ident((*_0).ref_into()),
+            _ => unreachable!(),
+        }
+    }
+}
+impl From<&CapturedParam> for syn::CapturedParam {
+    fn from(node: &CapturedParam) -> Self {
+        match node {
+            CapturedParam::Lifetime(_0) => syn::CapturedParam::Lifetime((*_0).ref_into()),
+            CapturedParam::Ident(_0) => syn::CapturedParam::Ident((*_0).ref_into()),
+        }
+    }
+}
 syn_trait_impl!(syn::ConstModifiers);
 impl From<&syn::ConstModifiers> for ConstModifiers {
     fn from(node: &syn::ConstModifiers) -> Self {
@@ -429,8 +447,8 @@ impl From<&ExprAsync> for syn::ExprAsync {
         Self {
             attrs: node.attrs.map_into(),
             async_token: default(),
-            modifiers: <syn::BlockModifiers>::default(),
             capture: default_or_none(node.capture),
+            modifiers: <syn::BlockModifiers>::default(),
             block: node.block.ref_into(),
         }
     }
@@ -2086,6 +2104,7 @@ impl From<&syn::Lit> for Lit {
         match node {
             syn::Lit::Str(_0) => Lit::Str((*_0).ref_into()),
             syn::Lit::ByteStr(_0) => Lit::ByteStr((*_0).ref_into()),
+            syn::Lit::CStr(_0) => Lit::CStr((*_0).ref_into()),
             syn::Lit::Byte(_0) => Lit::Byte((*_0).ref_into()),
             syn::Lit::Char(_0) => Lit::Char((*_0).ref_into()),
             syn::Lit::Int(_0) => Lit::Int((*_0).ref_into()),
@@ -2101,6 +2120,7 @@ impl From<&Lit> for syn::Lit {
         match node {
             Lit::Str(_0) => syn::Lit::Str((*_0).ref_into()),
             Lit::ByteStr(_0) => syn::Lit::ByteStr((*_0).ref_into()),
+            Lit::CStr(_0) => syn::Lit::CStr((*_0).ref_into()),
             Lit::Byte(_0) => syn::Lit::Byte((*_0).ref_into()),
             Lit::Char(_0) => syn::Lit::Char((*_0).ref_into()),
             Lit::Int(_0) => syn::Lit::Int((*_0).ref_into()),
@@ -2318,6 +2338,7 @@ impl From<&syn::Pat> for Pat {
     fn from(node: &syn::Pat) -> Self {
         match node {
             syn::Pat::Const(_0) => Pat::Const((*_0).ref_into()),
+            syn::Pat::Guard(_0) => Pat::Guard((*_0).ref_into()),
             syn::Pat::Ident(_0) => Pat::Ident((*_0).ref_into()),
             syn::Pat::Lit(_0) => Pat::Lit((*_0).ref_into()),
             syn::Pat::Macro(_0) => Pat::Macro((*_0).ref_into()),
@@ -2342,6 +2363,7 @@ impl From<&Pat> for syn::Pat {
     fn from(node: &Pat) -> Self {
         match node {
             Pat::Const(_0) => syn::Pat::Const((*_0).ref_into()),
+            Pat::Guard(_0) => syn::Pat::Guard((*_0).ref_into()),
             Pat::Ident(_0) => syn::Pat::Ident((*_0).ref_into()),
             Pat::Lit(_0) => syn::Pat::Lit((*_0).ref_into()),
             Pat::Macro(_0) => syn::Pat::Macro((*_0).ref_into()),
@@ -2358,6 +2380,26 @@ impl From<&Pat> for syn::Pat {
             Pat::Type(_0) => syn::Pat::Type((*_0).ref_into()),
             Pat::Verbatim(_0) => syn::Pat::Verbatim((*_0).ref_into()),
             Pat::Wild(_0) => syn::Pat::Wild((*_0).ref_into()),
+        }
+    }
+}
+syn_trait_impl!(syn::PatGuard);
+impl From<&syn::PatGuard> for PatGuard {
+    fn from(node: &syn::PatGuard) -> Self {
+        Self {
+            attrs: node.attrs.map_into(),
+            pat: node.pat.map_into(),
+            guard: node.guard.map_into(),
+        }
+    }
+}
+impl From<&PatGuard> for syn::PatGuard {
+    fn from(node: &PatGuard) -> Self {
+        Self {
+            attrs: node.attrs.map_into(),
+            pat: node.pat.map_into(),
+            if_token: default(),
+            guard: node.guard.map_into(),
         }
     }
 }
@@ -2650,6 +2692,24 @@ impl From<&PointerMutability> for syn::PointerMutability {
         match node {
             PointerMutability::Const => syn::PointerMutability::Const(default()),
             PointerMutability::Mut => syn::PointerMutability::Mut(default()),
+        }
+    }
+}
+syn_trait_impl!(syn::PreciseCapture);
+impl From<&syn::PreciseCapture> for PreciseCapture {
+    fn from(node: &syn::PreciseCapture) -> Self {
+        Self {
+            params: node.params.map_into(),
+        }
+    }
+}
+impl From<&PreciseCapture> for syn::PreciseCapture {
+    fn from(node: &PreciseCapture) -> Self {
+        Self {
+            use_token: default(),
+            lt_token: default(),
+            params: node.params.map_into(),
+            gt_token: default(),
         }
     }
 }
@@ -3185,6 +3245,9 @@ impl From<&syn::TypeParamBound> for TypeParamBound {
             syn::TypeParamBound::Lifetime(_0) => {
                 TypeParamBound::Lifetime((*_0).ref_into())
             }
+            syn::TypeParamBound::PreciseCapture(_0) => {
+                TypeParamBound::PreciseCapture((*_0).ref_into())
+            }
             syn::TypeParamBound::Verbatim(_0) => {
                 TypeParamBound::Verbatim((*_0).ref_into())
             }
@@ -3198,6 +3261,9 @@ impl From<&TypeParamBound> for syn::TypeParamBound {
             TypeParamBound::Trait(_0) => syn::TypeParamBound::Trait((*_0).ref_into()),
             TypeParamBound::Lifetime(_0) => {
                 syn::TypeParamBound::Lifetime((*_0).ref_into())
+            }
+            TypeParamBound::PreciseCapture(_0) => {
+                syn::TypeParamBound::PreciseCapture((*_0).ref_into())
             }
             TypeParamBound::Verbatim(_0) => {
                 syn::TypeParamBound::Verbatim((*_0).ref_into())
